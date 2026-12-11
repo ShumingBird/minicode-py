@@ -4,7 +4,7 @@ import re
 import shlex
 from dataclasses import dataclass
 from enum import StrEnum
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from minicode_py.workspace import WorkspaceBoundary, WorkspaceViolation
 
@@ -222,6 +222,30 @@ def _is_mypy_config_file_flag(token: str) -> bool:
     )
 
 
+def _is_absolute_anywhere(value: str) -> bool:
+    """Whether ``value`` is an absolute path on *either* platform.
+
+    Path flavour follows the running OS, so a single ``Path(value).is_absolute()``
+    answers the wrong question for foreign-looking paths: on POSIX a Windows drive
+    path like ``C:/Temp/x`` is a relative filename, and on Windows a POSIX path like
+    ``/etc/passwd`` is relative too.  Either reading lets a caller name a location
+    outside the workspace and have it treated as workspace-relative, so both flavours
+    are consulted regardless of the host.
+
+    The answer errs towards ``True``: a path we cannot classify is treated as absolute,
+    which keeps the caller on PROMPT.
+    """
+    # A leading separator is absolute on POSIX, and on Windows it is drive-anchored:
+    # `root / "/etc/x"` resolves to `<drive>:/etc/x`, which is still outside the
+    # workspace, so both readings must be refused.
+    if value.startswith(("/", "\\")):
+        return True
+    try:
+        return Path(value).is_absolute() or PureWindowsPath(value).is_absolute()
+    except (OSError, ValueError):
+        return True
+
+
 def _is_absent_path(value: str | None, root: Path | None) -> bool:
     """Whether ``value`` names a workspace path that does not exist.
 
@@ -232,11 +256,10 @@ def _is_absent_path(value: str | None, root: Path | None) -> bool:
     """
     if not value or root is None:
         return False
-    candidate = Path(value)
-    if candidate.is_absolute():
+    if _is_absolute_anywhere(value):
         return False
     try:
-        return not (root / candidate).exists()
+        return not (root / value).exists()
     except OSError:
         return False
 
@@ -294,11 +317,10 @@ def _is_plugin_free_config(value: str | None, root: Path | None) -> bool:
     """
     if not value or root is None:
         return False
-    candidate = Path(value)
-    if candidate.is_absolute():
+    if _is_absolute_anywhere(value):
         # Never disarm on a path outside the workspace; see ``_is_absent_path``.
         return False
-    path = root / candidate
+    path = root / value
     try:
         if not path.exists():
             return True

@@ -1,4 +1,5 @@
 import asyncio
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -26,6 +27,20 @@ from minicode_py.tools.tasks import (
 from minicode_py.workspace import WorkspaceBoundary
 
 
+def _shell_command(*argv: str) -> str:
+    """Build a shell command line that survives both cmd.exe and /bin/sh.
+
+    ``BackgroundTaskManager`` runs commands through ``create_subprocess_shell``, so the
+    string is interpreted by cmd.exe on Windows and by /bin/sh elsewhere.  Windows
+    quoting (``list2cmdline``) emits bare parentheses that POSIX sh rejects with
+    ``Syntax error: "(" unexpected``, and POSIX quoting emits single quotes that
+    cmd.exe does not honour.  Each platform therefore gets its own rule.
+    """
+    if sys.platform == "win32":
+        return subprocess.list2cmdline(argv)
+    return shlex.join(argv)
+
+
 def make_context(
     tmp_path: Path, *, approve: bool = True, mode: PermissionMode = PermissionMode.DEFAULT
 ) -> ToolContext:
@@ -46,7 +61,7 @@ async def test_background_tools_require_approval_and_capture_output(tmp_path: Pa
     manager = BackgroundTaskManager()
     start = StartBackgroundTaskTool(manager)
     get = GetBackgroundTaskTool(manager)
-    command = subprocess.list2cmdline([sys.executable, "-c", "print('background-tool-ok')"])
+    command = _shell_command(sys.executable, "-c", "print('background-tool-ok')")
 
     denied = await start.invoke({"command": command}, make_context(tmp_path, approve=False))
     assert denied.status is ToolStatus.WARNING
@@ -68,7 +83,7 @@ async def test_background_tools_require_approval_and_capture_output(tmp_path: Pa
 async def test_background_stop_tool_cancels_running_process(tmp_path: Path) -> None:
     manager = BackgroundTaskManager()
     context = make_context(tmp_path)
-    command = subprocess.list2cmdline([sys.executable, "-c", "import time; time.sleep(10)"])
+    command = _shell_command(sys.executable, "-c", "import time; time.sleep(10)")
     started = await StartBackgroundTaskTool(manager).invoke({"command": command}, context)
 
     stopped = await StopBackgroundTaskTool(manager).invoke(
@@ -85,7 +100,7 @@ async def test_background_wait_times_out_without_killing_the_task(tmp_path: Path
     context = make_context(tmp_path)
     # Short-lived process: the wait must time out while it is still running, and
     # the task itself must be left alone so it can finish on its own.
-    command = subprocess.list2cmdline([sys.executable, "-c", "import time; time.sleep(1.0)"])
+    command = _shell_command(sys.executable, "-c", "import time; time.sleep(1.0)")
     started = await StartBackgroundTaskTool(manager).invoke({"command": command}, context)
     task_id = str(started.metadata["task_id"])
 
@@ -328,7 +343,7 @@ def _task_registry() -> tuple[ToolRegistry, BackgroundTaskManager, SubagentManag
 @pytest.mark.asyncio
 async def test_plan_mode_allows_read_only_task_tools(tmp_path: Path) -> None:
     registry, background, _subagents = _task_registry()
-    command = subprocess.list2cmdline([sys.executable, "-c", "import time; time.sleep(0.3)"])
+    command = _shell_command(sys.executable, "-c", "import time; time.sleep(0.3)")
     # Seed real ids in default mode, then query them from plan mode.
     setup = make_context(tmp_path, mode=PermissionMode.DEFAULT)
     started = await registry.execute(

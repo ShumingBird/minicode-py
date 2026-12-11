@@ -1,4 +1,5 @@
 import json
+import shlex
 import subprocess
 import sys
 from contextlib import asynccontextmanager
@@ -28,10 +29,24 @@ from minicode_py.tui.app import MiniCodeApp
 from minicode_py.workspace import WorkspaceBoundary
 
 
+def _shell_command(*argv: str) -> str:
+    """Build a shell command line that survives both cmd.exe and /bin/sh.
+
+    ``BackgroundTaskManager`` runs commands through ``create_subprocess_shell``, so the
+    string is interpreted by cmd.exe on Windows and by /bin/sh elsewhere.  Windows
+    quoting (``list2cmdline``) emits bare parentheses that POSIX sh rejects with
+    ``Syntax error: "(" unexpected``, and POSIX quoting emits single quotes that
+    cmd.exe does not honour.  Each platform therefore gets its own rule.
+    """
+    if sys.platform == "win32":
+        return subprocess.list2cmdline(argv)
+    return shlex.join(argv)
+
+
 @pytest.mark.asyncio
 async def test_background_task_captures_output(tmp_path: Path) -> None:
     manager = BackgroundTaskManager()
-    command = subprocess.list2cmdline([sys.executable, "-c", "print('background-ok')"])
+    command = _shell_command(sys.executable, "-c", "print('background-ok')")
 
     task_id = await manager.start(command, cwd=tmp_path)
     task = await manager.wait(task_id)
@@ -44,7 +59,7 @@ async def test_background_task_captures_output(tmp_path: Path) -> None:
 @pytest.mark.asyncio
 async def test_background_task_can_be_cancelled(tmp_path: Path) -> None:
     manager = BackgroundTaskManager()
-    command = subprocess.list2cmdline([sys.executable, "-c", "import time; time.sleep(10)"])
+    command = _shell_command(sys.executable, "-c", "import time; time.sleep(10)")
     task_id = await manager.start(command, cwd=tmp_path)
 
     await manager.stop(task_id)

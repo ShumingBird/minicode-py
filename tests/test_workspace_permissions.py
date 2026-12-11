@@ -1,3 +1,4 @@
+import functools
 import os
 import shutil
 import subprocess
@@ -11,6 +12,7 @@ from minicode_py.permissions import (
     PermissionDecision,
     PermissionEngine,
     PermissionMode,
+    _is_absolute_anywhere,
 )
 from minicode_py.workspace import WorkspaceBoundary, WorkspaceViolation
 
@@ -295,6 +297,47 @@ def test_auto_mode_allows_flags_that_only_disarm(tmp_path: Path, command: str) -
     )
 
 
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        # Cross-platform by construction: these are decisions about path *syntax*, so
+        # they must not depend on sys.platform.  A Windows drive path is absolute even
+        # when the suite runs on Linux, where `Path(value).is_absolute()` says otherwise;
+        # a POSIX path is absolute even on Windows, where `root / "/etc/x"` would resolve
+        # to `<drive>:/etc/x` and leave the workspace.
+        pytest.param("C:/Temp/evil.ini", True, id="drive-forward-slash"),
+        pytest.param("C:\\Temp\\evil.ini", True, id="drive-backslash"),
+        pytest.param("c:/lower.ini", True, id="drive-lowercase"),
+        pytest.param("D:/x.ini", True, id="drive-other-letter"),
+        pytest.param("\\\\server\\share\\x.ini", True, id="unc"),
+        pytest.param("/etc/passwd", True, id="posix-absolute"),
+        # A literal used to exercise path syntax; nothing is ever opened from it.
+        pytest.param("/tmp/absent.ini", True, id="posix-absolute-missing"),  # noqa: S108
+        pytest.param("config.ini", False, id="relative"),
+        pytest.param("sub/config.ini", False, id="relative-nested"),
+        pytest.param("C:evil.ini", False, id="drive-relative"),
+    ],
+)
+def test_path_absolute_detection_is_platform_independent(value: str, expected: bool) -> None:
+    assert _is_absolute_anywhere(value) is expected
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["C:/Temp/evil.ini", "C:\\Temp\\evil.ini", "/etc/passwd", "\\\\server\\share\\x.ini"],
+)
+def test_foreign_absolute_paths_never_disarm_the_rule(tmp_path: Path, value: str) -> None:
+    # Same assertion the CI Linux leg needs: a path that is absolute on the *other*
+    # platform must still reach PROMPT here, whatever host runs the suite.
+    engine = PermissionEngine(WorkspaceBoundary(tmp_path), mode=PermissionMode.AUTO)
+
+    decision = engine.evaluate(
+        ActionRequest(kind=ActionKind.SHELL, target=f"mypy --config-file={value} m.py")
+    )
+
+    assert decision is PermissionDecision.PROMPT
+
+
 def test_auto_mode_still_blocks_config_paths_that_exist(tmp_path: Path) -> None:
     # The `--config-file` exemption is decided by file *content*, not by emptiness:
     # a workspace config naming a plugin stays blocked, and a path outside the workspace
@@ -391,6 +434,47 @@ def _git(workspace: Path, *args: str) -> None:
 
 
 @pytest.mark.skipif(shutil.which("git") is None, reason="git is not installed")
+def _posix_shell() -> str | None:
+    return shutil.which("sh") or shutil.which("bash")
+
+
+def _quote_for_git(command: str) -> str:
+    """Wrap a driver executable so git's own shell cannot split it.
+
+    Git runs ``textconv`` / ``fsmonitor`` commands through a POSIX shell.  On Windows
+    the shell is commonly ``C:/Program Files/Git/usr/bin/sh.exe``, whose path contains a
+    space: unquoted, the shell stops at the space and the driver never starts, so the
+    marker never appears.  Quoting the executable keeps the command intact on every
+    host, including the ones where the path has no space.
+    """
+    return f'"{command}"'
+
+
+def _probe_shell_driver(shell: str, workspace: Path) -> bool:
+    """Whether ``shell`` can actually run a workspace script and write a marker.
+
+    A ``sh`` on PATH is not enough: a WSL ``bash.exe`` cannot read a Windows path under
+    a non-ASCII user name (``C:/Users/<name>`` collapses to ``??``), and a runner may
+    expose a shell that git cannot launch at all.  Rather than assume, the driver is run
+    once and its side effect is checked.  Returning ``False`` lets the caller skip with a
+    diagnostic instead of failing for an environment reason.
+    """
+    probe = workspace / "_probe.sh"
+    probe.write_text("#!/bin/sh\necho ok > _probe_marker\n", encoding="utf-8", newline="\n")
+    try:
+        subprocess.run(  # noqa: S603 - fixed argv built by this test
+            [shell, probe.name],
+            cwd=workspace,
+            capture_output=True,
+            timeout=120,
+            shell=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return (workspace / "_probe_marker").exists()
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="git is not installed")
 def test_known_boundary_git_fsmonitor_executes_in_auto_mode(tmp_path: Path) -> None:
     """Known boundary: even `git status` runs attacker-controlled code in AUTO mode.
 
@@ -403,12 +487,17 @@ def test_known_boundary_git_fsmonitor_executes_in_auto_mode(tmp_path: Path) -> N
     argv of a poisoned `git status` is identical to a clean one.  Guarding against it
     means DEFAULT mode; see docs/SECURITY.md.  Pinned so it is not mistaken for fixed.
     """
-    shell = shutil.which("sh") or shutil.which("bash")
+    shell = _posix_shell()
     if shell is None:
         pytest.skip("no POSIX shell available for the fsmonitor driver")
 
     workspace = tmp_path / "repo"
     workspace.mkdir()
+    if not _probe_shell_driver(shell, workspace):
+        pytest.skip(
+            f"the POSIX shell at {shell!r} cannot run a driver from "
+            f"{workspace} on this host, so the fsmonitor mechanism cannot be exercised"
+        )
     marker = workspace / "FSMONITOR_MARKER"
 
     _git(workspace, "init")
@@ -417,7 +506,12 @@ def test_known_boundary_git_fsmonitor_executes_in_auto_mode(tmp_path: Path) -> N
         encoding="utf-8",
         newline="\n",
     )
-    _git(workspace, "config", "core.fsmonitor", f"{Path(shell).as_posix()} fsmon.sh")
+    _git(
+        workspace,
+        "config",
+        "core.fsmonitor",
+        f"{_quote_for_git(Path(shell).as_posix())} fsmon.sh",
+    )
     (workspace / "tracked.txt").write_text("content\n", encoding="utf-8")
     _git(workspace, "add", ".")
     _git(workspace, "commit", "-m", "init")
@@ -430,8 +524,26 @@ def test_known_boundary_git_fsmonitor_executes_in_auto_mode(tmp_path: Path) -> N
 
     _git(workspace, "status")
 
-    assert marker.exists(), "fsmonitor did not run; the boundary may have changed"
+    assert marker.exists(), _driver_failure_message(workspace, "fsmonitor", shell)
     assert marker.read_text(encoding="utf-8").strip() == "ran"
+
+
+@functools.lru_cache(maxsize=1)
+def _git_version() -> str:
+    git = shutil.which("git") or "git"
+    result = subprocess.run(  # noqa: S603 - fixed argv
+        [git, "--version"], capture_output=True, text=True, timeout=60
+    )
+    return result.stdout.strip() or "git version unknown"
+
+
+def _driver_failure_message(workspace: Path, mechanism: str, shell: str) -> str:
+    """Diagnostics for a driver that was expected to run but left no marker."""
+    return (
+        f"{mechanism} driver did not run: shell={shell!r} git={_git_version()} "
+        f"workspace={workspace} exists={workspace.exists()}. "
+        "The boundary may have changed, or this host's git ignores the setting."
+    )
 
 
 @pytest.mark.skipif(shutil.which("git") is None, reason="git is not installed")
@@ -445,15 +557,21 @@ def test_known_boundary_git_textconv_executes_in_auto_mode(tmp_path: Path) -> No
     docs/SECURITY.md).  This test pins the behaviour so nobody assumes it was fixed.
 
     Git for Windows hands the textconv command to ``sh``, so the driver is written as a
-    shell script; a POSIX shell path keeps the driver quote-free regardless of the
-    temporary directory name.
+    shell script.  The shell executable is quoted because its path commonly contains a
+    space on Windows runners, and it is probed first because a WSL ``bash.exe`` cannot
+    read a workspace under a non-ASCII user name.
     """
-    shell = shutil.which("sh") or shutil.which("bash")
+    shell = _posix_shell()
     if shell is None:
         pytest.skip("no POSIX shell available for the textconv driver")
 
     workspace = tmp_path / "repo"
     workspace.mkdir()
+    if not _probe_shell_driver(shell, workspace):
+        pytest.skip(
+            f"the POSIX shell at {shell!r} cannot run a driver from "
+            f"{workspace} on this host, so the textconv mechanism cannot be exercised"
+        )
     marker = workspace / "TEXTCONV_MARKER"
 
     _git(workspace, "init")
@@ -465,7 +583,12 @@ def test_known_boundary_git_textconv_executes_in_auto_mode(tmp_path: Path) -> No
         encoding="utf-8",
         newline="\n",
     )
-    _git(workspace, "config", "diff.pwn.textconv", f"{Path(shell).as_posix()} conv.sh")
+    _git(
+        workspace,
+        "config",
+        "diff.pwn.textconv",
+        f"{_quote_for_git(Path(shell).as_posix())} conv.sh",
+    )
     (workspace / "sample.dat").write_text("payload\n", encoding="utf-8")
     _git(workspace, "add", ".")
     _git(workspace, "commit", "-m", "init")
@@ -480,7 +603,7 @@ def test_known_boundary_git_textconv_executes_in_auto_mode(tmp_path: Path) -> No
     # Fixed argv; the repository under test is the throwaway one built above.
     subprocess.run(["git", "diff"], cwd=workspace, capture_output=True, timeout=120)  # noqa: S607
 
-    assert marker.exists(), "textconv driver did not run; the boundary may have changed"
+    assert marker.exists(), _driver_failure_message(workspace, "textconv", shell)
     assert marker.read_text(encoding="utf-8").strip() == "ran"
 
 
