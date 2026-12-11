@@ -1,0 +1,2302 @@
+[
+  {
+    "id": "mem-001",
+    "title": "Async pytest mode",
+    "content": "Configure pytest-asyncio with asyncio_mode auto for coroutine tests.",
+    "tags": [
+      "python",
+      "pytest"
+    ],
+    "query": "pytest asyncio"
+  },
+  {
+    "id": "mem-002",
+    "title": "Focused test first",
+    "content": "Run the narrow failing pytest target before the full suite.",
+    "tags": [
+      "testing",
+      "workflow"
+    ],
+    "query": "focused pytest"
+  },
+  {
+    "id": "mem-003",
+    "title": "Ruff import sorting",
+    "content": "Use ruff format followed by ruff check to verify imports.",
+    "tags": [
+      "lint",
+      "ruff"
+    ],
+    "query": "ruff imports"
+  },
+  {
+    "id": "mem-004",
+    "title": "Strict mypy baseline",
+    "content": "Run mypy in strict mode against the src package.",
+    "tags": [
+      "typing",
+      "mypy"
+    ],
+    "query": "strict mypy"
+  },
+  {
+    "id": "mem-005",
+    "title": "Project local uv cache",
+    "content": "Keep UV_CACHE_DIR inside the MiniCode project directory.",
+    "tags": [
+      "uv",
+      "environment"
+    ],
+    "query": "uv cache"
+  },
+  {
+    "id": "mem-006",
+    "title": "Workspace containment",
+    "content": "Resolve every file path through WorkspaceBoundary before access.",
+    "tags": [
+      "security",
+      "paths"
+    ],
+    "query": "workspace containment"
+  },
+  {
+    "id": "mem-007",
+    "title": "Symlink escape defense",
+    "content": "Reject resolved symlink targets that leave the workspace root.",
+    "tags": [
+      "security",
+      "symlink"
+    ],
+    "query": "symlink escape"
+  },
+  {
+    "id": "mem-008",
+    "title": "Write approval",
+    "content": "Show a unified diff and request approval before writing files.",
+    "tags": [
+      "permissions",
+      "diff"
+    ],
+    "query": "write approval"
+  },
+  {
+    "id": "mem-009",
+    "title": "Exact replacement",
+    "content": "Reject ambiguous replacement text unless replace_all is explicit.",
+    "tags": [
+      "editing",
+      "replace"
+    ],
+    "query": "ambiguous replace"
+  },
+  {
+    "id": "mem-010",
+    "title": "Dangerous command denial",
+    "content": "Dangerous shell commands are denied even in automatic permission mode.",
+    "tags": [
+      "shell",
+      "security"
+    ],
+    "query": "dangerous command"
+  },
+  {
+    "id": "mem-011",
+    "title": "Foreground timeout",
+    "content": "Kill and await a foreground subprocess when its timeout expires.",
+    "tags": [
+      "shell",
+      "timeout"
+    ],
+    "query": "foreground timeout"
+  },
+  {
+    "id": "mem-012",
+    "title": "Background task tracking",
+    "content": "Track background process status, output, and exit code by task ID.",
+    "tags": [
+      "tasks",
+      "background"
+    ],
+    "query": "background status"
+  },
+  {
+    "id": "mem-013",
+    "title": "Background cancellation",
+    "content": "Cancel a running background process and preserve cancelled status.",
+    "tags": [
+      "tasks",
+      "cancel"
+    ],
+    "query": "background cancel"
+  },
+  {
+    "id": "mem-014",
+    "title": "Subagent tool filter",
+    "content": "Create the subagent registry from read-only root tools only.",
+    "tags": [
+      "subagent",
+      "readonly"
+    ],
+    "query": "subagent readonly"
+  },
+  {
+    "id": "mem-015",
+    "title": "Subagent limit",
+    "content": "Allow no more than three concurrent read-only subagents.",
+    "tags": [
+      "subagent",
+      "concurrency"
+    ],
+    "query": "subagent concurrency"
+  },
+  {
+    "id": "mem-016",
+    "title": "No nested agents",
+    "content": "Do not expose subagent management tools to child agents.",
+    "tags": [
+      "subagent",
+      "nesting"
+    ],
+    "query": "nested agents"
+  },
+  {
+    "id": "mem-017",
+    "title": "Structured tool error",
+    "content": "Return error code, next actions, and retryability for tool failures.",
+    "tags": [
+      "tools",
+      "errors"
+    ],
+    "query": "structured error"
+  },
+  {
+    "id": "mem-018",
+    "title": "Pydantic tool schema",
+    "content": "Validate every tool argument object with a Pydantic model.",
+    "tags": [
+      "tools",
+      "pydantic"
+    ],
+    "query": "pydantic schema"
+  },
+  {
+    "id": "mem-019",
+    "title": "Unknown tool recovery",
+    "content": "Unknown tool calls return a retryable structured result.",
+    "tags": [
+      "tools",
+      "recovery"
+    ],
+    "query": "unknown tool"
+  },
+  {
+    "id": "mem-020",
+    "title": "Untrusted tool boundary",
+    "content": "Wrap all tool results in an explicit untrusted-data boundary.",
+    "tags": [
+      "security",
+      "prompt"
+    ],
+    "query": "untrusted output"
+  },
+  {
+    "id": "mem-021",
+    "title": "Provider abstraction",
+    "content": "Depend on the ModelProvider protocol from the agent runtime.",
+    "tags": [
+      "provider",
+      "architecture"
+    ],
+    "query": "provider protocol"
+  },
+  {
+    "id": "mem-022",
+    "title": "Transient provider retry",
+    "content": "Retry only ProviderError instances marked retryable.",
+    "tags": [
+      "provider",
+      "retry"
+    ],
+    "query": "transient retry"
+  },
+  {
+    "id": "mem-023",
+    "title": "Bounded backoff",
+    "content": "Cap exponential provider retry delays at a configured maximum.",
+    "tags": [
+      "provider",
+      "backoff"
+    ],
+    "query": "bounded backoff"
+  },
+  {
+    "id": "mem-024",
+    "title": "DeepSeek default endpoint",
+    "content": "Use the DeepSeek OpenAI-compatible endpoint as the default provider.",
+    "tags": [
+      "deepseek",
+      "provider"
+    ],
+    "query": "DeepSeek endpoint"
+  },
+  {
+    "id": "mem-025",
+    "title": "Environment API key",
+    "content": "Read DEEPSEEK_API_KEY from the environment and never persist it.",
+    "tags": [
+      "secrets",
+      "provider"
+    ],
+    "query": "API key environment"
+  },
+  {
+    "id": "mem-026",
+    "title": "Append-only sessions",
+    "content": "Store runtime events as append-only JSONL session records.",
+    "tags": [
+      "sessions",
+      "jsonl"
+    ],
+    "query": "JSONL session"
+  },
+  {
+    "id": "mem-027",
+    "title": "Session resume",
+    "content": "Resume an existing session by loading its prior event log.",
+    "tags": [
+      "sessions",
+      "resume"
+    ],
+    "query": "session resume"
+  },
+  {
+    "id": "mem-028",
+    "title": "Session fork",
+    "content": "Fork sessions into a new ID without mutating the source log.",
+    "tags": [
+      "sessions",
+      "fork"
+    ],
+    "query": "session fork"
+  },
+  {
+    "id": "mem-029",
+    "title": "Context externalization",
+    "content": "Externalize oversized tool results and retain a preview reference.",
+    "tags": [
+      "context",
+      "artifacts"
+    ],
+    "query": "externalize result"
+  },
+  {
+    "id": "mem-030",
+    "title": "Context compaction",
+    "content": "Compact older messages while retaining recent and error messages.",
+    "tags": [
+      "context",
+      "compaction"
+    ],
+    "query": "context compaction"
+  },
+  {
+    "id": "mem-031",
+    "title": "Stable prompt prefix",
+    "content": "Fingerprint the stable system prompt and ordered tool schemas.",
+    "tags": [
+      "cache",
+      "prompt"
+    ],
+    "query": "prompt fingerprint"
+  },
+  {
+    "id": "mem-032",
+    "title": "Cache token metrics",
+    "content": "Use provider-reported cached tokens for cache hit metrics.",
+    "tags": [
+      "cache",
+      "tokens"
+    ],
+    "query": "cached tokens"
+  },
+  {
+    "id": "mem-033",
+    "title": "Memory pending state",
+    "content": "New long-term memories remain pending until human review.",
+    "tags": [
+      "memory",
+      "review"
+    ],
+    "query": "pending memory"
+  },
+  {
+    "id": "mem-034",
+    "title": "Memory approval",
+    "content": "Only approved memory records are inserted into the FTS index.",
+    "tags": [
+      "memory",
+      "fts5"
+    ],
+    "query": "approved FTS"
+  },
+  {
+    "id": "mem-035",
+    "title": "Memory rejection",
+    "content": "Rejected memories are removed from the FTS index.",
+    "tags": [
+      "memory",
+      "reject"
+    ],
+    "query": "rejected memory"
+  },
+  {
+    "id": "mem-036",
+    "title": "Parameterized SQL",
+    "content": "Use SQLite parameter binding for all memory values and queries.",
+    "tags": [
+      "sqlite",
+      "security"
+    ],
+    "query": "parameterized SQL"
+  },
+  {
+    "id": "mem-037",
+    "title": "FTS punctuation handling",
+    "content": "Return no matches for memory queries without searchable tokens.",
+    "tags": [
+      "fts5",
+      "query"
+    ],
+    "query": "punctuation query"
+  },
+  {
+    "id": "mem-038",
+    "title": "Project skill precedence",
+    "content": "Later project skill roots override global skills with the same name.",
+    "tags": [
+      "skills",
+      "override"
+    ],
+    "query": "skill precedence"
+  },
+  {
+    "id": "mem-039",
+    "title": "Skill front matter",
+    "content": "Parse skill metadata from YAML front matter before ranking.",
+    "tags": [
+      "skills",
+      "yaml"
+    ],
+    "query": "YAML front matter"
+  },
+  {
+    "id": "mem-040",
+    "title": "Skill progressive loading",
+    "content": "Rank skill summaries before loading complete instructions.",
+    "tags": [
+      "skills",
+      "ranking"
+    ],
+    "query": "progressive skill"
+  },
+  {
+    "id": "mem-041",
+    "title": "MCP environment reference",
+    "content": "MCP configuration stores only environment variable references.",
+    "tags": [
+      "mcp",
+      "secrets"
+    ],
+    "query": "MCP environment"
+  },
+  {
+    "id": "mem-042",
+    "title": "MCP schema validation",
+    "content": "Validate remote MCP arguments against the discovered JSON Schema.",
+    "tags": [
+      "mcp",
+      "schema"
+    ],
+    "query": "MCP schema"
+  },
+  {
+    "id": "mem-043",
+    "title": "MCP network approval",
+    "content": "Request network permission before invoking any remote MCP tool.",
+    "tags": [
+      "mcp",
+      "permissions"
+    ],
+    "query": "MCP approval"
+  },
+  {
+    "id": "mem-044",
+    "title": "CLI JSON events",
+    "content": "Emit machine-readable structured runtime events with the json option.",
+    "tags": [
+      "cli",
+      "events"
+    ],
+    "query": "CLI JSON"
+  },
+  {
+    "id": "mem-045",
+    "title": "Doctor checks",
+    "content": "Doctor validates Python, workspace initialization, and provider key.",
+    "tags": [
+      "cli",
+      "doctor"
+    ],
+    "query": "doctor checks"
+  },
+  {
+    "id": "mem-046",
+    "title": "Textual runtime wiring",
+    "content": "The Textual interface streams the same AgentRuntime events as the CLI.",
+    "tags": [
+      "tui",
+      "textual"
+    ],
+    "query": "Textual runtime"
+  },
+  {
+    "id": "mem-047",
+    "title": "MIT package",
+    "content": "Publish MiniCode-Py under the MIT license with package metadata.",
+    "tags": [
+      "packaging",
+      "license"
+    ],
+    "query": "MIT package"
+  },
+  {
+    "id": "mem-048",
+    "title": "Windows and Ubuntu",
+    "content": "Run lint, types, tests, and builds on Windows and Ubuntu CI.",
+    "tags": [
+      "ci",
+      "platforms"
+    ],
+    "query": "Windows Ubuntu"
+  },
+  {
+    "id": "mem-049",
+    "title": "Coverage threshold",
+    "content": "Fail the coverage report when total coverage is below 85 percent.",
+    "tags": [
+      "testing",
+      "coverage"
+    ],
+    "query": "coverage threshold"
+  },
+  {
+    "id": "mem-050",
+    "title": "External action boundary",
+    "content": "Require separate approval before pushing, publishing, or changing remote resources.",
+    "tags": [
+      "security",
+      "external"
+    ],
+    "query": "external actions"
+  },
+  {
+    "id": "hard-001-1",
+    "title": "Confirm report",
+    "content": "Pytest review.",
+    "tags": [
+      "python",
+      "pytest",
+      "routine"
+    ],
+    "query": "pytest asyncio",
+    "source_case": "mem-001"
+  },
+  {
+    "id": "hard-002-1",
+    "title": "Document track",
+    "content": "Focused record.",
+    "tags": [
+      "testing",
+      "workflow",
+      "backlog"
+    ],
+    "query": "focused pytest",
+    "source_case": "mem-002"
+  },
+  {
+    "id": "hard-003-1",
+    "title": "Adjust record",
+    "content": "Review ruff.",
+    "tags": [
+      "lint",
+      "ruff",
+      "notes"
+    ],
+    "query": "ruff imports",
+    "source_case": "mem-003"
+  },
+  {
+    "id": "hard-004-1",
+    "title": "Record document",
+    "content": "Strict note.",
+    "tags": [
+      "typing",
+      "mypy",
+      "backlog"
+    ],
+    "query": "strict mypy",
+    "source_case": "mem-004"
+  },
+  {
+    "id": "hard-005-1",
+    "title": "Confirm inspect",
+    "content": "Measure uv.",
+    "tags": [
+      "uv",
+      "environment",
+      "checklist"
+    ],
+    "query": "uv cache",
+    "source_case": "mem-005"
+  },
+  {
+    "id": "hard-006-1",
+    "title": "Report document",
+    "content": "Collect workspace.",
+    "tags": [
+      "security",
+      "paths",
+      "notes"
+    ],
+    "query": "workspace containment",
+    "source_case": "mem-006"
+  },
+  {
+    "id": "hard-007-1",
+    "title": "Measure document",
+    "content": "Verify symlink.",
+    "tags": [
+      "security",
+      "symlink",
+      "followup"
+    ],
+    "query": "symlink escape",
+    "source_case": "mem-007"
+  },
+  {
+    "id": "hard-008-1",
+    "title": "Document report",
+    "content": "Confirm write.",
+    "tags": [
+      "permissions",
+      "diff",
+      "notes"
+    ],
+    "query": "write approval",
+    "source_case": "mem-008"
+  },
+  {
+    "id": "hard-009-1",
+    "title": "Measure document",
+    "content": "Ambiguous track.",
+    "tags": [
+      "editing",
+      "replace",
+      "notes"
+    ],
+    "query": "ambiguous replace",
+    "source_case": "mem-009"
+  },
+  {
+    "id": "hard-010-1",
+    "title": "Report document",
+    "content": "Check dangerous.",
+    "tags": [
+      "shell",
+      "security",
+      "notes"
+    ],
+    "query": "dangerous command",
+    "source_case": "mem-010"
+  },
+  {
+    "id": "hard-011-1",
+    "title": "Collect measure",
+    "content": "Foreground record.",
+    "tags": [
+      "shell",
+      "timeout",
+      "backlog"
+    ],
+    "query": "foreground timeout",
+    "source_case": "mem-011"
+  },
+  {
+    "id": "hard-012-1",
+    "title": "Check measure",
+    "content": "Background inspect.",
+    "tags": [
+      "tasks",
+      "background",
+      "notes"
+    ],
+    "query": "background status",
+    "source_case": "mem-012"
+  },
+  {
+    "id": "hard-013-1",
+    "title": "Adjust record",
+    "content": "Background collect.",
+    "tags": [
+      "tasks",
+      "cancel",
+      "checklist"
+    ],
+    "query": "background cancel",
+    "source_case": "mem-013"
+  },
+  {
+    "id": "hard-014-1",
+    "title": "Prepare check",
+    "content": "Record subagent.",
+    "tags": [
+      "subagent",
+      "readonly",
+      "checklist"
+    ],
+    "query": "subagent readonly",
+    "source_case": "mem-014"
+  },
+  {
+    "id": "hard-015-1",
+    "title": "Confirm review",
+    "content": "Subagent review.",
+    "tags": [
+      "subagent",
+      "concurrency",
+      "notes"
+    ],
+    "query": "subagent concurrency",
+    "source_case": "mem-015"
+  },
+  {
+    "id": "hard-016-1",
+    "title": "Confirm verify",
+    "content": "Collect nested.",
+    "tags": [
+      "subagent",
+      "nesting",
+      "backlog"
+    ],
+    "query": "nested agents",
+    "source_case": "mem-016"
+  },
+  {
+    "id": "hard-017-1",
+    "title": "Check track",
+    "content": "Record structured.",
+    "tags": [
+      "tools",
+      "errors",
+      "followup"
+    ],
+    "query": "structured error",
+    "source_case": "mem-017"
+  },
+  {
+    "id": "hard-018-1",
+    "title": "Track review",
+    "content": "Pydantic verify.",
+    "tags": [
+      "tools",
+      "pydantic",
+      "notes"
+    ],
+    "query": "pydantic schema",
+    "source_case": "mem-018"
+  },
+  {
+    "id": "hard-019-1",
+    "title": "Adjust check",
+    "content": "Inspect unknown.",
+    "tags": [
+      "tools",
+      "recovery",
+      "backlog"
+    ],
+    "query": "unknown tool",
+    "source_case": "mem-019"
+  },
+  {
+    "id": "hard-020-1",
+    "title": "Adjust document",
+    "content": "Untrusted prepare.",
+    "tags": [
+      "security",
+      "prompt",
+      "checklist"
+    ],
+    "query": "untrusted output",
+    "source_case": "mem-020"
+  },
+  {
+    "id": "hard-021-1",
+    "title": "Measure review",
+    "content": "Provider verify.",
+    "tags": [
+      "provider",
+      "architecture",
+      "routine"
+    ],
+    "query": "provider protocol",
+    "source_case": "mem-021"
+  },
+  {
+    "id": "hard-022-1",
+    "title": "Measure adjust",
+    "content": "Note transient.",
+    "tags": [
+      "provider",
+      "retry",
+      "backlog"
+    ],
+    "query": "transient retry",
+    "source_case": "mem-022"
+  },
+  {
+    "id": "hard-023-1",
+    "title": "Report note",
+    "content": "Bounded adjust.",
+    "tags": [
+      "provider",
+      "backoff",
+      "backlog"
+    ],
+    "query": "bounded backoff",
+    "source_case": "mem-023"
+  },
+  {
+    "id": "hard-024-1",
+    "title": "Note document",
+    "content": "Review deepseek.",
+    "tags": [
+      "deepseek",
+      "provider",
+      "backlog"
+    ],
+    "query": "DeepSeek endpoint",
+    "source_case": "mem-024"
+  },
+  {
+    "id": "hard-025-1",
+    "title": "Track document",
+    "content": "Api report.",
+    "tags": [
+      "secrets",
+      "provider",
+      "notes"
+    ],
+    "query": "API key environment",
+    "source_case": "mem-025"
+  },
+  {
+    "id": "hard-026-1",
+    "title": "Collect track",
+    "content": "Jsonl inspect.",
+    "tags": [
+      "sessions",
+      "jsonl",
+      "notes"
+    ],
+    "query": "JSONL session",
+    "source_case": "mem-026"
+  },
+  {
+    "id": "hard-027-1",
+    "title": "Track document",
+    "content": "Measure session.",
+    "tags": [
+      "sessions",
+      "resume",
+      "checklist"
+    ],
+    "query": "session resume",
+    "source_case": "mem-027"
+  },
+  {
+    "id": "hard-028-1",
+    "title": "Check measure",
+    "content": "Session collect.",
+    "tags": [
+      "sessions",
+      "fork",
+      "routine"
+    ],
+    "query": "session fork",
+    "source_case": "mem-028"
+  },
+  {
+    "id": "hard-029-1",
+    "title": "Note prepare",
+    "content": "Externalize verify.",
+    "tags": [
+      "context",
+      "artifacts",
+      "followup"
+    ],
+    "query": "externalize result",
+    "source_case": "mem-029"
+  },
+  {
+    "id": "hard-030-1",
+    "title": "Verify measure",
+    "content": "Check context.",
+    "tags": [
+      "context",
+      "compaction",
+      "backlog"
+    ],
+    "query": "context compaction",
+    "source_case": "mem-030"
+  },
+  {
+    "id": "hard-031-1",
+    "title": "Report track",
+    "content": "Prompt note.",
+    "tags": [
+      "cache",
+      "prompt",
+      "followup"
+    ],
+    "query": "prompt fingerprint",
+    "source_case": "mem-031"
+  },
+  {
+    "id": "hard-032-1",
+    "title": "Review document",
+    "content": "Cached document.",
+    "tags": [
+      "cache",
+      "tokens",
+      "routine"
+    ],
+    "query": "cached tokens",
+    "source_case": "mem-032"
+  },
+  {
+    "id": "hard-033-1",
+    "title": "Document track",
+    "content": "Inspect pending.",
+    "tags": [
+      "memory",
+      "review",
+      "followup"
+    ],
+    "query": "pending memory",
+    "source_case": "mem-033"
+  },
+  {
+    "id": "hard-034-1",
+    "title": "Note measure",
+    "content": "Approved check.",
+    "tags": [
+      "memory",
+      "fts5",
+      "backlog"
+    ],
+    "query": "approved FTS",
+    "source_case": "mem-034"
+  },
+  {
+    "id": "hard-035-1",
+    "title": "Collect prepare",
+    "content": "Rejected confirm.",
+    "tags": [
+      "memory",
+      "reject",
+      "notes"
+    ],
+    "query": "rejected memory",
+    "source_case": "mem-035"
+  },
+  {
+    "id": "hard-036-1",
+    "title": "Confirm inspect",
+    "content": "Confirm parameterized.",
+    "tags": [
+      "sqlite",
+      "security",
+      "checklist"
+    ],
+    "query": "parameterized SQL",
+    "source_case": "mem-036"
+  },
+  {
+    "id": "hard-037-1",
+    "title": "Review adjust",
+    "content": "Measure punctuation.",
+    "tags": [
+      "fts5",
+      "query",
+      "checklist"
+    ],
+    "query": "punctuation query",
+    "source_case": "mem-037"
+  },
+  {
+    "id": "hard-038-1",
+    "title": "Inspect record",
+    "content": "Skill record.",
+    "tags": [
+      "skills",
+      "override",
+      "followup"
+    ],
+    "query": "skill precedence",
+    "source_case": "mem-038"
+  },
+  {
+    "id": "hard-039-1",
+    "title": "Report verify",
+    "content": "Record yaml.",
+    "tags": [
+      "skills",
+      "yaml",
+      "backlog"
+    ],
+    "query": "YAML front matter",
+    "source_case": "mem-039"
+  },
+  {
+    "id": "hard-040-1",
+    "title": "Inspect report",
+    "content": "Confirm progressive.",
+    "tags": [
+      "skills",
+      "ranking",
+      "notes"
+    ],
+    "query": "progressive skill",
+    "source_case": "mem-040"
+  },
+  {
+    "id": "hard-041-1",
+    "title": "Prepare verify",
+    "content": "Note mcp.",
+    "tags": [
+      "mcp",
+      "secrets",
+      "notes"
+    ],
+    "query": "MCP environment",
+    "source_case": "mem-041"
+  },
+  {
+    "id": "hard-042-1",
+    "title": "Adjust collect",
+    "content": "Mcp note.",
+    "tags": [
+      "mcp",
+      "schema",
+      "followup"
+    ],
+    "query": "MCP schema",
+    "source_case": "mem-042"
+  },
+  {
+    "id": "hard-043-1",
+    "title": "Report note",
+    "content": "Mcp review.",
+    "tags": [
+      "mcp",
+      "permissions",
+      "notes"
+    ],
+    "query": "MCP approval",
+    "source_case": "mem-043"
+  },
+  {
+    "id": "hard-044-1",
+    "title": "Review report",
+    "content": "Cli prepare.",
+    "tags": [
+      "cli",
+      "events",
+      "checklist"
+    ],
+    "query": "CLI JSON",
+    "source_case": "mem-044"
+  },
+  {
+    "id": "hard-045-1",
+    "title": "Track note",
+    "content": "Doctor review.",
+    "tags": [
+      "cli",
+      "doctor",
+      "routine"
+    ],
+    "query": "doctor checks",
+    "source_case": "mem-045"
+  },
+  {
+    "id": "hard-046-1",
+    "title": "Adjust report",
+    "content": "Document textual.",
+    "tags": [
+      "tui",
+      "textual",
+      "routine"
+    ],
+    "query": "Textual runtime",
+    "source_case": "mem-046"
+  },
+  {
+    "id": "hard-047-1",
+    "title": "Review document",
+    "content": "Review mit.",
+    "tags": [
+      "packaging",
+      "license",
+      "checklist"
+    ],
+    "query": "MIT package",
+    "source_case": "mem-047"
+  },
+  {
+    "id": "hard-048-1",
+    "title": "Note adjust",
+    "content": "Inspect windows.",
+    "tags": [
+      "ci",
+      "platforms",
+      "checklist"
+    ],
+    "query": "Windows Ubuntu",
+    "source_case": "mem-048"
+  },
+  {
+    "id": "hard-049-1",
+    "title": "Collect document",
+    "content": "Coverage adjust.",
+    "tags": [
+      "testing",
+      "coverage",
+      "checklist"
+    ],
+    "query": "coverage threshold",
+    "source_case": "mem-049"
+  },
+  {
+    "id": "hard-050-1",
+    "title": "Adjust confirm",
+    "content": "Review external.",
+    "tags": [
+      "security",
+      "external",
+      "checklist"
+    ],
+    "query": "external actions",
+    "source_case": "mem-050"
+  },
+  {
+    "id": "hard-001-2",
+    "title": "Confirm inspect",
+    "content": "Pytest inspect.",
+    "tags": [
+      "python",
+      "pytest",
+      "routine"
+    ],
+    "query": "pytest asyncio",
+    "source_case": "mem-001"
+  },
+  {
+    "id": "hard-002-2",
+    "title": "Track collect",
+    "content": "Focused confirm.",
+    "tags": [
+      "testing",
+      "workflow",
+      "backlog"
+    ],
+    "query": "focused pytest",
+    "source_case": "mem-002"
+  },
+  {
+    "id": "hard-003-2",
+    "title": "Note inspect",
+    "content": "Collect ruff.",
+    "tags": [
+      "lint",
+      "ruff",
+      "routine"
+    ],
+    "query": "ruff imports",
+    "source_case": "mem-003"
+  },
+  {
+    "id": "hard-004-2",
+    "title": "Verify track",
+    "content": "Verify strict.",
+    "tags": [
+      "typing",
+      "mypy",
+      "backlog"
+    ],
+    "query": "strict mypy",
+    "source_case": "mem-004"
+  },
+  {
+    "id": "hard-005-2",
+    "title": "Report report",
+    "content": "Record uv.",
+    "tags": [
+      "uv",
+      "environment",
+      "followup"
+    ],
+    "query": "uv cache",
+    "source_case": "mem-005"
+  },
+  {
+    "id": "hard-006-2",
+    "title": "Check inspect",
+    "content": "Workspace report.",
+    "tags": [
+      "security",
+      "paths",
+      "routine"
+    ],
+    "query": "workspace containment",
+    "source_case": "mem-006"
+  },
+  {
+    "id": "hard-007-2",
+    "title": "Track confirm",
+    "content": "Symlink track.",
+    "tags": [
+      "security",
+      "symlink",
+      "routine"
+    ],
+    "query": "symlink escape",
+    "source_case": "mem-007"
+  },
+  {
+    "id": "hard-008-2",
+    "title": "Prepare document",
+    "content": "Report write.",
+    "tags": [
+      "permissions",
+      "diff",
+      "checklist"
+    ],
+    "query": "write approval",
+    "source_case": "mem-008"
+  },
+  {
+    "id": "hard-009-2",
+    "title": "Check review",
+    "content": "Inspect ambiguous.",
+    "tags": [
+      "editing",
+      "replace",
+      "backlog"
+    ],
+    "query": "ambiguous replace",
+    "source_case": "mem-009"
+  },
+  {
+    "id": "hard-010-2",
+    "title": "Inspect note",
+    "content": "Dangerous note.",
+    "tags": [
+      "shell",
+      "security",
+      "backlog"
+    ],
+    "query": "dangerous command",
+    "source_case": "mem-010"
+  },
+  {
+    "id": "hard-011-2",
+    "title": "Document confirm",
+    "content": "Foreground confirm.",
+    "tags": [
+      "shell",
+      "timeout",
+      "backlog"
+    ],
+    "query": "foreground timeout",
+    "source_case": "mem-011"
+  },
+  {
+    "id": "hard-012-2",
+    "title": "Record inspect",
+    "content": "Background review.",
+    "tags": [
+      "tasks",
+      "background",
+      "notes"
+    ],
+    "query": "background status",
+    "source_case": "mem-012"
+  },
+  {
+    "id": "hard-013-2",
+    "title": "Measure report",
+    "content": "Report background.",
+    "tags": [
+      "tasks",
+      "cancel",
+      "checklist"
+    ],
+    "query": "background cancel",
+    "source_case": "mem-013"
+  },
+  {
+    "id": "hard-014-2",
+    "title": "Collect inspect",
+    "content": "Subagent report.",
+    "tags": [
+      "subagent",
+      "readonly",
+      "backlog"
+    ],
+    "query": "subagent readonly",
+    "source_case": "mem-014"
+  },
+  {
+    "id": "hard-015-2",
+    "title": "Note confirm",
+    "content": "Report subagent.",
+    "tags": [
+      "subagent",
+      "concurrency",
+      "routine"
+    ],
+    "query": "subagent concurrency",
+    "source_case": "mem-015"
+  },
+  {
+    "id": "hard-016-2",
+    "title": "Note track",
+    "content": "Nested prepare.",
+    "tags": [
+      "subagent",
+      "nesting",
+      "checklist"
+    ],
+    "query": "nested agents",
+    "source_case": "mem-016"
+  },
+  {
+    "id": "hard-017-2",
+    "title": "Report review",
+    "content": "Structured measure.",
+    "tags": [
+      "tools",
+      "errors",
+      "routine"
+    ],
+    "query": "structured error",
+    "source_case": "mem-017"
+  },
+  {
+    "id": "hard-018-2",
+    "title": "Note inspect",
+    "content": "Pydantic document.",
+    "tags": [
+      "tools",
+      "pydantic",
+      "routine"
+    ],
+    "query": "pydantic schema",
+    "source_case": "mem-018"
+  },
+  {
+    "id": "hard-019-2",
+    "title": "Track adjust",
+    "content": "Measure unknown.",
+    "tags": [
+      "tools",
+      "recovery",
+      "backlog"
+    ],
+    "query": "unknown tool",
+    "source_case": "mem-019"
+  },
+  {
+    "id": "hard-020-2",
+    "title": "Document track",
+    "content": "Untrusted check.",
+    "tags": [
+      "security",
+      "prompt",
+      "notes"
+    ],
+    "query": "untrusted output",
+    "source_case": "mem-020"
+  },
+  {
+    "id": "hard-021-2",
+    "title": "Check prepare",
+    "content": "Inspect provider.",
+    "tags": [
+      "provider",
+      "architecture",
+      "routine"
+    ],
+    "query": "provider protocol",
+    "source_case": "mem-021"
+  },
+  {
+    "id": "hard-022-2",
+    "title": "Document document",
+    "content": "Verify transient.",
+    "tags": [
+      "provider",
+      "retry",
+      "followup"
+    ],
+    "query": "transient retry",
+    "source_case": "mem-022"
+  },
+  {
+    "id": "hard-023-2",
+    "title": "Adjust note",
+    "content": "Collect bounded.",
+    "tags": [
+      "provider",
+      "backoff",
+      "routine"
+    ],
+    "query": "bounded backoff",
+    "source_case": "mem-023"
+  },
+  {
+    "id": "hard-024-2",
+    "title": "Prepare adjust",
+    "content": "Deepseek record.",
+    "tags": [
+      "deepseek",
+      "provider",
+      "backlog"
+    ],
+    "query": "DeepSeek endpoint",
+    "source_case": "mem-024"
+  },
+  {
+    "id": "hard-025-2",
+    "title": "Track check",
+    "content": "Api record.",
+    "tags": [
+      "secrets",
+      "provider",
+      "checklist"
+    ],
+    "query": "API key environment",
+    "source_case": "mem-025"
+  },
+  {
+    "id": "hard-026-2",
+    "title": "Collect check",
+    "content": "Jsonl inspect.",
+    "tags": [
+      "sessions",
+      "jsonl",
+      "routine"
+    ],
+    "query": "JSONL session",
+    "source_case": "mem-026"
+  },
+  {
+    "id": "hard-027-2",
+    "title": "Measure measure",
+    "content": "Session prepare.",
+    "tags": [
+      "sessions",
+      "resume",
+      "notes"
+    ],
+    "query": "session resume",
+    "source_case": "mem-027"
+  },
+  {
+    "id": "hard-028-2",
+    "title": "Review inspect",
+    "content": "Session record.",
+    "tags": [
+      "sessions",
+      "fork",
+      "notes"
+    ],
+    "query": "session fork",
+    "source_case": "mem-028"
+  },
+  {
+    "id": "hard-029-2",
+    "title": "Report track",
+    "content": "Externalize record.",
+    "tags": [
+      "context",
+      "artifacts",
+      "backlog"
+    ],
+    "query": "externalize result",
+    "source_case": "mem-029"
+  },
+  {
+    "id": "hard-030-2",
+    "title": "Confirm document",
+    "content": "Adjust context.",
+    "tags": [
+      "context",
+      "compaction",
+      "backlog"
+    ],
+    "query": "context compaction",
+    "source_case": "mem-030"
+  },
+  {
+    "id": "hard-031-2",
+    "title": "Report prepare",
+    "content": "Review prompt.",
+    "tags": [
+      "cache",
+      "prompt",
+      "followup"
+    ],
+    "query": "prompt fingerprint",
+    "source_case": "mem-031"
+  },
+  {
+    "id": "hard-032-2",
+    "title": "Collect measure",
+    "content": "Cached adjust.",
+    "tags": [
+      "cache",
+      "tokens",
+      "followup"
+    ],
+    "query": "cached tokens",
+    "source_case": "mem-032"
+  },
+  {
+    "id": "hard-033-2",
+    "title": "Collect document",
+    "content": "Adjust pending.",
+    "tags": [
+      "memory",
+      "review",
+      "notes"
+    ],
+    "query": "pending memory",
+    "source_case": "mem-033"
+  },
+  {
+    "id": "hard-034-2",
+    "title": "Check document",
+    "content": "Approved review.",
+    "tags": [
+      "memory",
+      "fts5",
+      "notes"
+    ],
+    "query": "approved FTS",
+    "source_case": "mem-034"
+  },
+  {
+    "id": "hard-035-2",
+    "title": "Inspect adjust",
+    "content": "Record rejected.",
+    "tags": [
+      "memory",
+      "reject",
+      "backlog"
+    ],
+    "query": "rejected memory",
+    "source_case": "mem-035"
+  },
+  {
+    "id": "hard-036-2",
+    "title": "Inspect verify",
+    "content": "Parameterized check.",
+    "tags": [
+      "sqlite",
+      "security",
+      "routine"
+    ],
+    "query": "parameterized SQL",
+    "source_case": "mem-036"
+  },
+  {
+    "id": "hard-037-2",
+    "title": "Review review",
+    "content": "Punctuation inspect.",
+    "tags": [
+      "fts5",
+      "query",
+      "checklist"
+    ],
+    "query": "punctuation query",
+    "source_case": "mem-037"
+  },
+  {
+    "id": "hard-038-2",
+    "title": "Inspect note",
+    "content": "Skill track.",
+    "tags": [
+      "skills",
+      "override",
+      "backlog"
+    ],
+    "query": "skill precedence",
+    "source_case": "mem-038"
+  },
+  {
+    "id": "hard-039-2",
+    "title": "Inspect note",
+    "content": "Yaml track.",
+    "tags": [
+      "skills",
+      "yaml",
+      "notes"
+    ],
+    "query": "YAML front matter",
+    "source_case": "mem-039"
+  },
+  {
+    "id": "hard-040-2",
+    "title": "Note review",
+    "content": "Note progressive.",
+    "tags": [
+      "skills",
+      "ranking",
+      "backlog"
+    ],
+    "query": "progressive skill",
+    "source_case": "mem-040"
+  },
+  {
+    "id": "hard-041-2",
+    "title": "Record check",
+    "content": "Report mcp.",
+    "tags": [
+      "mcp",
+      "secrets",
+      "backlog"
+    ],
+    "query": "MCP environment",
+    "source_case": "mem-041"
+  },
+  {
+    "id": "hard-042-2",
+    "title": "Verify inspect",
+    "content": "Document mcp.",
+    "tags": [
+      "mcp",
+      "schema",
+      "backlog"
+    ],
+    "query": "MCP schema",
+    "source_case": "mem-042"
+  },
+  {
+    "id": "hard-043-2",
+    "title": "Confirm inspect",
+    "content": "Report mcp.",
+    "tags": [
+      "mcp",
+      "permissions",
+      "checklist"
+    ],
+    "query": "MCP approval",
+    "source_case": "mem-043"
+  },
+  {
+    "id": "hard-044-2",
+    "title": "Review report",
+    "content": "Report cli.",
+    "tags": [
+      "cli",
+      "events",
+      "notes"
+    ],
+    "query": "CLI JSON",
+    "source_case": "mem-044"
+  },
+  {
+    "id": "hard-045-2",
+    "title": "Document confirm",
+    "content": "Doctor adjust.",
+    "tags": [
+      "cli",
+      "doctor",
+      "routine"
+    ],
+    "query": "doctor checks",
+    "source_case": "mem-045"
+  },
+  {
+    "id": "hard-046-2",
+    "title": "Document check",
+    "content": "Textual report.",
+    "tags": [
+      "tui",
+      "textual",
+      "routine"
+    ],
+    "query": "Textual runtime",
+    "source_case": "mem-046"
+  },
+  {
+    "id": "hard-047-2",
+    "title": "Adjust collect",
+    "content": "Mit document.",
+    "tags": [
+      "packaging",
+      "license",
+      "routine"
+    ],
+    "query": "MIT package",
+    "source_case": "mem-047"
+  },
+  {
+    "id": "hard-048-2",
+    "title": "Inspect track",
+    "content": "Measure windows.",
+    "tags": [
+      "ci",
+      "platforms",
+      "notes"
+    ],
+    "query": "Windows Ubuntu",
+    "source_case": "mem-048"
+  },
+  {
+    "id": "hard-049-2",
+    "title": "Record measure",
+    "content": "Check coverage.",
+    "tags": [
+      "testing",
+      "coverage",
+      "backlog"
+    ],
+    "query": "coverage threshold",
+    "source_case": "mem-049"
+  },
+  {
+    "id": "hard-050-2",
+    "title": "Report adjust",
+    "content": "Inspect external.",
+    "tags": [
+      "security",
+      "external",
+      "notes"
+    ],
+    "query": "external actions",
+    "source_case": "mem-050"
+  },
+  {
+    "id": "hard-001-3",
+    "title": "Record verify",
+    "content": "Adjust pytest.",
+    "tags": [
+      "python",
+      "pytest",
+      "backlog"
+    ],
+    "query": "pytest asyncio",
+    "source_case": "mem-001"
+  },
+  {
+    "id": "hard-002-3",
+    "title": "Document collect",
+    "content": "Record focused.",
+    "tags": [
+      "testing",
+      "workflow",
+      "followup"
+    ],
+    "query": "focused pytest",
+    "source_case": "mem-002"
+  },
+  {
+    "id": "hard-003-3",
+    "title": "Verify note",
+    "content": "Ruff record.",
+    "tags": [
+      "lint",
+      "ruff",
+      "notes"
+    ],
+    "query": "ruff imports",
+    "source_case": "mem-003"
+  },
+  {
+    "id": "hard-004-3",
+    "title": "Report verify",
+    "content": "Strict record.",
+    "tags": [
+      "typing",
+      "mypy",
+      "checklist"
+    ],
+    "query": "strict mypy",
+    "source_case": "mem-004"
+  },
+  {
+    "id": "hard-005-3",
+    "title": "Record confirm",
+    "content": "Record uv.",
+    "tags": [
+      "uv",
+      "environment",
+      "notes"
+    ],
+    "query": "uv cache",
+    "source_case": "mem-005"
+  },
+  {
+    "id": "hard-006-3",
+    "title": "Document track",
+    "content": "Adjust workspace.",
+    "tags": [
+      "security",
+      "paths",
+      "notes"
+    ],
+    "query": "workspace containment",
+    "source_case": "mem-006"
+  },
+  {
+    "id": "hard-007-3",
+    "title": "Document check",
+    "content": "Document symlink.",
+    "tags": [
+      "security",
+      "symlink",
+      "notes"
+    ],
+    "query": "symlink escape",
+    "source_case": "mem-007"
+  },
+  {
+    "id": "hard-008-3",
+    "title": "Report track",
+    "content": "Write collect.",
+    "tags": [
+      "permissions",
+      "diff",
+      "followup"
+    ],
+    "query": "write approval",
+    "source_case": "mem-008"
+  },
+  {
+    "id": "hard-009-3",
+    "title": "Collect check",
+    "content": "Report ambiguous.",
+    "tags": [
+      "editing",
+      "replace",
+      "notes"
+    ],
+    "query": "ambiguous replace",
+    "source_case": "mem-009"
+  },
+  {
+    "id": "hard-010-3",
+    "title": "Adjust measure",
+    "content": "Collect dangerous.",
+    "tags": [
+      "shell",
+      "security",
+      "checklist"
+    ],
+    "query": "dangerous command",
+    "source_case": "mem-010"
+  },
+  {
+    "id": "hard-011-3",
+    "title": "Adjust review",
+    "content": "Confirm foreground.",
+    "tags": [
+      "shell",
+      "timeout",
+      "followup"
+    ],
+    "query": "foreground timeout",
+    "source_case": "mem-011"
+  },
+  {
+    "id": "hard-012-3",
+    "title": "Measure track",
+    "content": "Confirm background.",
+    "tags": [
+      "tasks",
+      "background",
+      "backlog"
+    ],
+    "query": "background status",
+    "source_case": "mem-012"
+  },
+  {
+    "id": "hard-013-3",
+    "title": "Note report",
+    "content": "Note background.",
+    "tags": [
+      "tasks",
+      "cancel",
+      "routine"
+    ],
+    "query": "background cancel",
+    "source_case": "mem-013"
+  },
+  {
+    "id": "hard-014-3",
+    "title": "Track note",
+    "content": "Subagent track.",
+    "tags": [
+      "subagent",
+      "readonly",
+      "backlog"
+    ],
+    "query": "subagent readonly",
+    "source_case": "mem-014"
+  },
+  {
+    "id": "hard-015-3",
+    "title": "Confirm track",
+    "content": "Subagent record.",
+    "tags": [
+      "subagent",
+      "concurrency",
+      "notes"
+    ],
+    "query": "subagent concurrency",
+    "source_case": "mem-015"
+  },
+  {
+    "id": "hard-016-3",
+    "title": "Track adjust",
+    "content": "Nested document.",
+    "tags": [
+      "subagent",
+      "nesting",
+      "checklist"
+    ],
+    "query": "nested agents",
+    "source_case": "mem-016"
+  },
+  {
+    "id": "hard-017-3",
+    "title": "Verify document",
+    "content": "Structured track.",
+    "tags": [
+      "tools",
+      "errors",
+      "followup"
+    ],
+    "query": "structured error",
+    "source_case": "mem-017"
+  },
+  {
+    "id": "hard-018-3",
+    "title": "Report prepare",
+    "content": "Pydantic note.",
+    "tags": [
+      "tools",
+      "pydantic",
+      "backlog"
+    ],
+    "query": "pydantic schema",
+    "source_case": "mem-018"
+  },
+  {
+    "id": "hard-019-3",
+    "title": "Collect report",
+    "content": "Verify unknown.",
+    "tags": [
+      "tools",
+      "recovery",
+      "routine"
+    ],
+    "query": "unknown tool",
+    "source_case": "mem-019"
+  },
+  {
+    "id": "hard-020-3",
+    "title": "Report review",
+    "content": "Record untrusted.",
+    "tags": [
+      "security",
+      "prompt",
+      "backlog"
+    ],
+    "query": "untrusted output",
+    "source_case": "mem-020"
+  },
+  {
+    "id": "hard-021-3",
+    "title": "Inspect track",
+    "content": "Provider track.",
+    "tags": [
+      "provider",
+      "architecture",
+      "routine"
+    ],
+    "query": "provider protocol",
+    "source_case": "mem-021"
+  },
+  {
+    "id": "hard-022-3",
+    "title": "Note inspect",
+    "content": "Transient review.",
+    "tags": [
+      "provider",
+      "retry",
+      "checklist"
+    ],
+    "query": "transient retry",
+    "source_case": "mem-022"
+  },
+  {
+    "id": "hard-023-3",
+    "title": "Adjust verify",
+    "content": "Bounded document.",
+    "tags": [
+      "provider",
+      "backoff",
+      "checklist"
+    ],
+    "query": "bounded backoff",
+    "source_case": "mem-023"
+  },
+  {
+    "id": "hard-024-3",
+    "title": "Record review",
+    "content": "Adjust deepseek.",
+    "tags": [
+      "deepseek",
+      "provider",
+      "followup"
+    ],
+    "query": "DeepSeek endpoint",
+    "source_case": "mem-024"
+  },
+  {
+    "id": "hard-025-3",
+    "title": "Inspect document",
+    "content": "Inspect api.",
+    "tags": [
+      "secrets",
+      "provider",
+      "backlog"
+    ],
+    "query": "API key environment",
+    "source_case": "mem-025"
+  },
+  {
+    "id": "hard-026-3",
+    "title": "Track verify",
+    "content": "Prepare jsonl.",
+    "tags": [
+      "sessions",
+      "jsonl",
+      "backlog"
+    ],
+    "query": "JSONL session",
+    "source_case": "mem-026"
+  },
+  {
+    "id": "hard-027-3",
+    "title": "Prepare collect",
+    "content": "Session collect.",
+    "tags": [
+      "sessions",
+      "resume",
+      "backlog"
+    ],
+    "query": "session resume",
+    "source_case": "mem-027"
+  },
+  {
+    "id": "hard-028-3",
+    "title": "Report inspect",
+    "content": "Check session.",
+    "tags": [
+      "sessions",
+      "fork",
+      "followup"
+    ],
+    "query": "session fork",
+    "source_case": "mem-028"
+  },
+  {
+    "id": "hard-029-3",
+    "title": "Prepare check",
+    "content": "Inspect externalize.",
+    "tags": [
+      "context",
+      "artifacts",
+      "followup"
+    ],
+    "query": "externalize result",
+    "source_case": "mem-029"
+  },
+  {
+    "id": "hard-030-3",
+    "title": "Inspect track",
+    "content": "Context note.",
+    "tags": [
+      "context",
+      "compaction",
+      "followup"
+    ],
+    "query": "context compaction",
+    "source_case": "mem-030"
+  },
+  {
+    "id": "hard-031-3",
+    "title": "Document inspect",
+    "content": "Report prompt.",
+    "tags": [
+      "cache",
+      "prompt",
+      "routine"
+    ],
+    "query": "prompt fingerprint",
+    "source_case": "mem-031"
+  },
+  {
+    "id": "hard-032-3",
+    "title": "Adjust collect",
+    "content": "Cached collect.",
+    "tags": [
+      "cache",
+      "tokens",
+      "routine"
+    ],
+    "query": "cached tokens",
+    "source_case": "mem-032"
+  },
+  {
+    "id": "hard-033-3",
+    "title": "Document collect",
+    "content": "Pending adjust.",
+    "tags": [
+      "memory",
+      "review",
+      "checklist"
+    ],
+    "query": "pending memory",
+    "source_case": "mem-033"
+  },
+  {
+    "id": "hard-034-3",
+    "title": "Verify track",
+    "content": "Track approved.",
+    "tags": [
+      "memory",
+      "fts5",
+      "followup"
+    ],
+    "query": "approved FTS",
+    "source_case": "mem-034"
+  },
+  {
+    "id": "hard-035-3",
+    "title": "Verify confirm",
+    "content": "Rejected confirm.",
+    "tags": [
+      "memory",
+      "reject",
+      "routine"
+    ],
+    "query": "rejected memory",
+    "source_case": "mem-035"
+  },
+  {
+    "id": "hard-036-3",
+    "title": "Record report",
+    "content": "Check parameterized.",
+    "tags": [
+      "sqlite",
+      "security",
+      "checklist"
+    ],
+    "query": "parameterized SQL",
+    "source_case": "mem-036"
+  },
+  {
+    "id": "hard-037-3",
+    "title": "Note prepare",
+    "content": "Report punctuation.",
+    "tags": [
+      "fts5",
+      "query",
+      "notes"
+    ],
+    "query": "punctuation query",
+    "source_case": "mem-037"
+  },
+  {
+    "id": "hard-038-3",
+    "title": "Report collect",
+    "content": "Adjust skill.",
+    "tags": [
+      "skills",
+      "override",
+      "routine"
+    ],
+    "query": "skill precedence",
+    "source_case": "mem-038"
+  },
+  {
+    "id": "hard-039-3",
+    "title": "Adjust document",
+    "content": "Yaml report.",
+    "tags": [
+      "skills",
+      "yaml",
+      "followup"
+    ],
+    "query": "YAML front matter",
+    "source_case": "mem-039"
+  },
+  {
+    "id": "hard-040-3",
+    "title": "Check verify",
+    "content": "Progressive measure.",
+    "tags": [
+      "skills",
+      "ranking",
+      "followup"
+    ],
+    "query": "progressive skill",
+    "source_case": "mem-040"
+  },
+  {
+    "id": "hard-041-3",
+    "title": "Measure check",
+    "content": "Mcp inspect.",
+    "tags": [
+      "mcp",
+      "secrets",
+      "followup"
+    ],
+    "query": "MCP environment",
+    "source_case": "mem-041"
+  },
+  {
+    "id": "hard-042-3",
+    "title": "Check inspect",
+    "content": "Mcp document.",
+    "tags": [
+      "mcp",
+      "schema",
+      "backlog"
+    ],
+    "query": "MCP schema",
+    "source_case": "mem-042"
+  },
+  {
+    "id": "hard-043-3",
+    "title": "Check document",
+    "content": "Mcp report.",
+    "tags": [
+      "mcp",
+      "permissions",
+      "backlog"
+    ],
+    "query": "MCP approval",
+    "source_case": "mem-043"
+  },
+  {
+    "id": "hard-044-3",
+    "title": "Report collect",
+    "content": "Cli inspect.",
+    "tags": [
+      "cli",
+      "events",
+      "routine"
+    ],
+    "query": "CLI JSON",
+    "source_case": "mem-044"
+  },
+  {
+    "id": "hard-045-3",
+    "title": "Review measure",
+    "content": "Note doctor.",
+    "tags": [
+      "cli",
+      "doctor",
+      "backlog"
+    ],
+    "query": "doctor checks",
+    "source_case": "mem-045"
+  },
+  {
+    "id": "hard-046-3",
+    "title": "Document collect",
+    "content": "Textual prepare.",
+    "tags": [
+      "tui",
+      "textual",
+      "followup"
+    ],
+    "query": "Textual runtime",
+    "source_case": "mem-046"
+  },
+  {
+    "id": "hard-047-3",
+    "title": "Adjust review",
+    "content": "Inspect mit.",
+    "tags": [
+      "packaging",
+      "license",
+      "followup"
+    ],
+    "query": "MIT package",
+    "source_case": "mem-047"
+  },
+  {
+    "id": "hard-048-3",
+    "title": "Verify track",
+    "content": "Windows prepare.",
+    "tags": [
+      "ci",
+      "platforms",
+      "notes"
+    ],
+    "query": "Windows Ubuntu",
+    "source_case": "mem-048"
+  },
+  {
+    "id": "hard-049-3",
+    "title": "Report record",
+    "content": "Coverage prepare.",
+    "tags": [
+      "testing",
+      "coverage",
+      "routine"
+    ],
+    "query": "coverage threshold",
+    "source_case": "mem-049"
+  },
+  {
+    "id": "hard-050-3",
+    "title": "Review record",
+    "content": "External confirm.",
+    "tags": [
+      "security",
+      "external",
+      "routine"
+    ],
+    "query": "external actions",
+    "source_case": "mem-050"
+  }
+]

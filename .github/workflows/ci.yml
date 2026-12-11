@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Cancels superseded runs on the same ref so a queue of pushes does not burn
+# runner minutes on commits nobody is waiting for.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: latest
+          # Caches uv's download cache keyed on uv.lock. Without it every run
+          # reinstalls the full dependency set from scratch.
+          enable-cache: true
+      - run: uv python install 3.12
+      # Must run BEFORE uv sync: sync is allowed to rewrite uv.lock, which would
+      # silently repair the very drift this step is meant to detect. Verified
+      # locally -- a drifted pyproject.toml fails here with exit 1, then passes
+      # after sync has rewritten the lock.
+      - run: uv lock --check
+      - run: uv sync --all-extras
+      - run: uv run ruff check .
+      # README and CONTRIBUTING both ask contributors to run this, but CI only
+      # ran the lint half, so formatting drift had no gate.
+      - run: uv run ruff format --check .
+      - run: uv run mypy src
+      - run: uv run pytest --cov=minicode_py --cov-report=term-missing
+      - run: uv build
+      # Catches a wheel that ships without credentials.py, desktop.py, py.typed
+      # or the minicode-py-desktop entry point. No check existed when the
+      # 2026-08-10 artifact rotted in dist/, so nothing noticed for months.
+      # dist/ is gitignored, so a fresh checkout contains only what uv build
+      # just produced and the script's default glob is unambiguous.
+      - run: uv run python scripts/check_release.py
+      - run: uv run minicode-py --help

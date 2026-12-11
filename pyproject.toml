@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "minicode-py"
+version = "0.1.0"
+description = "A Python coding-agent runtime inspired by Claude Code and Hermes Agent patterns."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "MiniCode-Py contributors" }]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development",
+]
+dependencies = [
+  "jsonschema>=4.26",
+  "mcp>=1.6",
+  "openai>=1.68",
+  "platformdirs>=4.3",
+  "pydantic>=2.10",
+  "pyyaml>=6.0",
+  "rich>=13.9",
+  "textual>=1.0",
+  "typer>=0.15",
+]
+
+[dependency-groups]
+dev = [
+  "mypy>=1.15",
+  "pip-audit>=2.8",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.25",
+  "pytest-cov>=6.0",
+  "ruff>=0.9",
+  "types-jsonschema>=4.26",
+  "types-pyyaml>=6.0",
+]
+
+[project.scripts]
+minicode-py = "minicode_py.cli:app"
+minicode-py-desktop = "minicode_py.desktop:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/minicode_py"]
+
+[tool.pytest.ini_options]
+# ``--cov`` lives in addopts on purpose: ``fail_under`` below only applies when
+# coverage is collected, so without it a plain ``pytest`` run would exit 0 while
+# CI's explicit ``--cov`` invocation exits 1. Keeping the gate on every run makes
+# local and CI results identical.
+addopts = "-ra --strict-markers --basetemp=.pytest-tmp --cov=minicode_py --cov-report=term-missing"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["minicode_py"]
+# The Tkinter desktop client is not exercised by the headless suite. Measuring it
+# at 0% would dominate the total and force the gate to a meaningless value.
+# Tracked separately instead of silently diluting the runtime score.
+omit = ["*/minicode_py/desktop.py"]
+
+[tool.coverage.report]
+# Target sits above the 85 floor so ordinary feature work does not trip the gate
+# on the first uncovered branch.
+fail_under = 86
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC", "S", "RUF"]
+ignore = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["minicode_py"]
